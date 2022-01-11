@@ -1,21 +1,17 @@
 Name:    lksctp-tools
 Summary: User-space access to Linux Kernel SCTP
-Version: 1.0.18
-Release: 11%{?dist}
+Version: 1.0.19
+Release: 1%{?dist}
 # src/apps/bindx_test.C is GPLv2, I've asked upstream for clarification
 License: GPLv2 and GPLv2+ and LGPLv2 and MIT
 Group:   System Environment/Libraries
 URL:     http://lksctp.sourceforge.net
 
 Source0: https://github.com/sctp/lksctp-tools/archive/%{name}-%{version}.tar.gz
-Patch0: lksctp-tools-1.0.16-libdir.patch
-Patch1: lksctp-tools-1.0.18-withsctp-use-PACKAGE_VERSION-in-withsctp.h.patch
-Patch2: lksctp-tools-1.0.18-configure.ac-add-CURRENT-REVISION-and-AGE-for-libsct.patch
-Patch3: lksctp-tools-1.0.18-build-fix-netinet-sctp.h-not-to-be-installed.patch
-Patch4: lksctp-tools-1.0.18-build-remove-v4.12-secondary-defines-in-favor-of-HAV.patch
-Patch5: lksctp-tools-1.0.18-build-fix-probing-for-HAVE_SCTP_SENDV.patch
-Patch6: lksctp-tools-1.0.18-build-0b0dce7a36fb-actually-belongs-to-v4.19.patch
-Patch7: lksctp-tools-symver.patch
+Patch0: myftp-replace-use-of-deprecated-gethostbyname-with-g.patch
+Patch1: sctp_xconnect-replace-use-of-deprecated-gethostbynam.patch
+Patch2: sctp_test-replace-use-of-deprecated-gethostbyname-wi.patch
+Patch3: sctp_darn-replace-use-of-deprecated-gethostbyname-wi.patch
 BuildRequires: libtool, automake, autoconf, make
 
 %description
@@ -54,10 +50,6 @@ Drafts).
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
 
 %build
 [ ! -x ./configure ] && sh bootstrap
@@ -94,6 +86,10 @@ find $RPM_BUILD_ROOT -type f -name "*.la" -delete
 %doc doc/*.txt
 
 %changelog
+* Wed Nov 17 2021 Xin Long <lxin@redhat.com> - 1.0.19-1
+- Rebase to 1.0.19 and append the fixes for gethostbyname.
+  Related: rhbz#1982820
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.18-11
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
